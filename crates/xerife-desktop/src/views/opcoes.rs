@@ -28,7 +28,7 @@ pub fn view(model: &DesktopModel) -> Element<'_, Message> {
             .align_y(Alignment::Center),
             row![
                 button("Salvar Opcoes").on_press(Message::SaveOptionsClicked).style(nav_button(true)),
-                button(format!("Limpar Previas ({} arqs / {:.1} MB)", s.previas_files, s.previas_bytes as f64 / (1024.0 * 1024.0)))
+                button(text(format!("Limpar Previas ({} arqs / {:.1} MB)", s.previas_files, s.previas_bytes as f64 / (1024.0 * 1024.0))))
                     .on_press(Message::ClearPreviasClicked)
                     .style(nav_button(false)),
             ]

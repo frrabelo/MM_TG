@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'
+          cache-dependency-path: mtproto-daemon/go.sum
       - name: Vet & Unit Tests
         run: |
           go vet ./...
@@ -38,6 +39,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'
+          cache-dependency-path: mtproto-daemon/go.sum
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -57,7 +59,7 @@ jobs:
           go build -trimpath -ldflags="-s -w -X maumaugram/mtproto/internal/buildinfo.Version=1.0.0" -o bin\teledisco-cli.exe ./cmd/teledisco-cli
 
       - name: Run Rust Unit Tests
-        run: cargo test --workspace --locked || cargo test --workspace
+        run: cargo test --workspace
 
       - name: Build Rust Release (xerife-desktop.exe)
         run: cargo build --release --workspace --target x86_64-pc-windows-msvc
@@ -100,6 +102,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'
+          cache-dependency-path: mtproto-daemon/go.sum
 
       - uses: dtolnay/rust-toolchain@stable
         with:

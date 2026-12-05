@@ -674,7 +674,7 @@ impl DesktopApp {
                         .on_press(Message::SwitchMainTab(MainTab::Opcoes))
                         .style(theme::nav_button(self.model.main_tab == MainTab::Opcoes))
                         .width(Length::Fill),
-                    button(format!("Debug Realtime ({})", s.metrics.error_count))
+                    button(text(format!("Debug Realtime ({})", s.metrics.error_count)))
                         .on_press(Message::SwitchMainTab(MainTab::DebugRealtime))
                         .style(theme::nav_button(self.model.main_tab == MainTab::DebugRealtime))
                         .width(Length::Fill),

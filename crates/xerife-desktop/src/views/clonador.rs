@@ -45,7 +45,7 @@ pub fn view(model: &DesktopModel) -> Element<'_, Message> {
         button("Recarregar Lista").on_press(Message::RefreshDialogsClicked).style(nav_button(false)),
     ]
     .spacing(8)
-    .align_y(Alignment::Bottom);
+    .align_y(Alignment::End);
 
     let mut filter_row1 = row![].spacing(10);
     let mut filter_row2 = row![].spacing(10);

@@ -3,6 +3,8 @@ name = "xerife-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+description.workspace = true
 
 [dependencies]
 xerife-debug = { path = "../xerife-debug" }
@@ -18,7 +20,6 @@ bytes.workspace = true
 sha1.workspace = true
 hex.workspace = true
 regex.workspace = true
-rand.workspace = true
 rusqlite.workspace = true
 parking_lot = "0.12"
 axum = "0.8"
@@ -26,7 +27,6 @@ http = "1.0"
 base64 = "0.22"
 argon2 = "0.5"
 chacha20poly1305 = "0.10"
-md-5 = "0.10"
 urlencoding = "2.1"
 
 [target.'cfg(windows)'.dependencies]
@@ -40,3 +40,4 @@ windows = { version = "0.58", features = [
 [target.'cfg(target_os = "linux")'.dependencies]
 oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
 libc = "0.2"
+md-5 = "0.10"

@@ -2,7 +2,9 @@ use crate::db::MountProfile;
 use crate::paths::AppPaths;
 use crate::webdav::{start_webdav_server, DriveServerHandle, WebDavMountState};
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+#[cfg(not(windows))]
+use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::Arc;
 use xerife_debug::{DebugLevel, TelemetryHub};
@@ -49,7 +51,7 @@ impl MultiMountManager {
         profile: MountProfile,
         index: Arc<parking_lot::RwLock<crate::index::IndexStore>>,
         cache_size_gb: u32,
-        allow_other_linux: bool,
+        #[cfg_attr(windows, allow(unused_variables))] allow_other_linux: bool,
     ) -> anyhow::Result<String> {
         if let Some(existing) = self.active.get(&profile.mount_id) {
             return Ok(existing.target_path.clone());
@@ -215,7 +217,7 @@ fn spawn_rclone_mount(
     volname: &str,
     cache_gb: u32,
     read_only: bool,
-    allow_other: bool,
+    #[cfg_attr(windows, allow(unused_variables))] allow_other: bool,
     runtime_dir: &Path,
 ) -> anyhow::Result<Child> {
     let empty_conf = runtime_dir.join("rclone-empty.conf");
