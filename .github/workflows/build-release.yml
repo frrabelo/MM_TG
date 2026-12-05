@@ -61,7 +61,7 @@ jobs:
       - name: Run Rust Unit Tests
         run: cargo test --workspace
 
-      - name: Build Rust Release (xerife-desktop.exe)
+      - name: Build Rust Release (MauMauGram.exe)
         run: cargo build --release --workspace --target x86_64-pc-windows-msvc
 
       - name: Fetch Official Rclone Vendor Binary
@@ -79,7 +79,7 @@ jobs:
         run: |
           $dist = "dist\MauMauGram-Windows-x64-Portable"
           New-Item -ItemType Directory -Force -Path "$dist\vendor" | Out-Null
-          Copy-Item "target\x86_64-pc-windows-msvc\release\xerife-desktop.exe" "$dist\"
+          Copy-Item "target\x86_64-pc-windows-msvc\release\MauMauGram.exe" "$dist\"
           Copy-Item "mtproto-daemon\bin\teledisco-mtproto.exe" "$dist\"
           Copy-Item "mtproto-daemon\bin\teledisco-cli.exe" "$dist\"
           Copy-Item "vendor\windows\rclone.exe" "$dist\vendor\"
@@ -145,7 +145,7 @@ jobs:
         run: |
           chmod +x packaging/linux/package-deb.sh
           ./packaging/linux/package-deb.sh 1.0.0 amd64
-          dpkg -I dist/deb/xerife-teledisco_1.0.0_amd64.deb
+          dpkg -I dist/deb/MauMauGram_1.0.0_amd64.deb
 
       - uses: actions/upload-artifact@v4
         with:

@@ -46,7 +46,7 @@ pub fn safe_name(raw: &str, fallback: &str) -> String {
     format!("{stem}{ext}")
 }
 
-/// Preserves the 7 Sync /Telegram categories from Xerife TeleDisco src/sync.js.
+/// Preserves the 7 Sync /Telegram categories from MauMauGram TeleDisco src/sync.js.
 pub fn categorize_media(file_name: &str, mime_type: &str) -> &'static str {
     let ext = Path::new(file_name)
         .extension()

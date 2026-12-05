@@ -1,5 +1,5 @@
 [package]
-name = "xerife-desktop"
+name = "maumaugram-desktop"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -7,8 +7,8 @@ authors.workspace = true
 description.workspace = true
 
 [dependencies]
-xerife-core = { path = "../xerife-core" }
-xerife-debug = { path = "../xerife-debug" }
+maumaugram-core = { path = "../maumaugram-core" }
+maumaugram-debug = { path = "../maumaugram-debug" }
 tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -16,3 +16,7 @@ chrono.workspace = true
 uuid.workspace = true
 iced = { version = "=0.13.1", features = ["wgpu", "tiny-skia", "qr_code", "tokio"] }
 rfd = "0.15"
+
+[[bin]]
+name = "MauMauGram"
+path = "src/main.rs"

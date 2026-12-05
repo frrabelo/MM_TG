@@ -4,7 +4,7 @@ use std::process::{Child, Command, Stdio};
 use std::sync::Arc;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::sync::Mutex;
-use xerife_debug::{DebugEvent, DebugLevel, TelemetryHub};
+use maumaugram_debug::{DebugEvent, DebugLevel, TelemetryHub};
 
 #[derive(Debug, Serialize)]
 struct RpcReq<'a, T: Serialize> {

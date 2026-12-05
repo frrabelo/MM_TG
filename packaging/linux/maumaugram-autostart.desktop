@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MauMauGram (TeleDisco)
+Comment=Inicia o MauMauGram minimizado na bandeja do sistema
+Exec=/usr/bin/MauMauGram --hidden
+Icon=maumaugram
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=GNOME;XFCE;KDE;X-Cinnamon;LXQt;MATE;

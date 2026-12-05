@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/xerife-debug",
-    "crates/xerife-core",
-    "crates/xerife-desktop",
+    "crates/maumaugram-debug",
+    "crates/maumaugram-core",
+    "crates/maumaugram-desktop",
 ]
 
 [workspace.package]
@@ -11,7 +11,7 @@ version = "1.0.0"
 edition = "2021"
 license = "MIT"
 authors = ["MauMauGram Contributors"]
-description = "Xerife TeleDisco + CloneChat unificado em Rust + Go (Windows x64 e Linux Debian/ZorinOS)"
+description = "MauMauGram TeleDisco + CloneChat unificado em Rust + Go (Windows x64 e Linux Debian/ZorinOS)"
 
 [workspace.dependencies]
 tokio = { version = "1.43", features = ["full"] }

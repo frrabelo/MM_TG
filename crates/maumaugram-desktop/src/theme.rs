@@ -1,7 +1,7 @@
 use iced::widget::{button, container, text_input};
 use iced::{Border, Color, Theme};
 
-// Dark Neon Palette preserved from Xerife TeleDisco v0.9.2 (ZERO HTML/CSS/JS)
+// Dark Neon Palette preserved for MauMauGram TeleDisco v0.9.2 (ZERO HTML/CSS/JS)
 pub const BG_PRIMARY: Color = Color::from_rgb(0.027, 0.043, 0.071); // #070b12
 pub const BG_PANEL: Color = Color::from_rgb(0.051, 0.078, 0.125);   // #0d1420
 pub const BG_PANEL2: Color = Color::from_rgb(0.067, 0.106, 0.169);  // #111b2b

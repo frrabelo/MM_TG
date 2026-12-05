@@ -25,7 +25,7 @@ pub fn export_sanitized_zip(
 
     // 1. Metadata & Hardware Snapshot
     let diag_summary = serde_json::json!({
-        "app": "MauMauGram (Xerife TeleDisco + CloneChat)",
+        "app": "MauMauGram (TeleDisco + CloneChat)",
         "version": env!("CARGO_PKG_VERSION"),
         "exported_at_utc": Utc::now().to_rfc3339(),
         "os": std::env::consts::OS,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Script auxiliar OPCIONAL e estritamente OFFLINE para migrar artefatos legados
-do CloneChat (Reversa/) e Xerife TeleDisco v0.9.2 para o banco unificado SQLite
+do CloneChat (Reversa/) e versões legadas TeleDisco v0.9.2 para o banco unificado SQLite
 state.db do MauMauGram.
 
 Nunca e executado durante operacao normal de GUI, WebDAV, FUSE ou MTProto.

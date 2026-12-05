@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::Mutex;
-use xerife_debug::{DebugLevel, HardwareMetrics, TelemetryConfig, TelemetryHub};
+use maumaugram_debug::{DebugLevel, HardwareMetrics, TelemetryConfig, TelemetryHub};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SessionStatus {
@@ -131,7 +131,7 @@ impl Engine {
     pub fn init(force_portable: bool) -> anyhow::Result<Arc<Self>> {
         let paths = AppPaths::resolve(force_portable)?;
         let hub = TelemetryHub::new(TelemetryConfig::default_in(paths.logs_dir.clone()));
-        xerife_debug::install_panic_hook(Arc::clone(&hub), paths.logs_dir.clone());
+        maumaugram_debug::install_panic_hook(Arc::clone(&hub), paths.logs_dir.clone());
 
         let db = Arc::new(StateDb::open(&paths.data_dir.join("state.db"))?);
         let vault = SecretVault::new(&paths.config_dir);

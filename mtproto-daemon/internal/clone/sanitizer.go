@@ -15,7 +15,7 @@ var (
 	rxReservedWin = regexp.MustCompile(`(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$`)
 )
 
-// SafeName implements the cross-platform Windows+Linux filename sanitizer preserved from Xerife TeleDisco:
+// SafeName implements the cross-platform Windows+Linux filename sanitizer for MauMauGram TeleDisco:
 // eliminates forbidden characters, Windows reserved device names, and trims safely to 150 runes preserving extension.
 func SafeName(raw string, fallback string) string {
 	if strings.TrimSpace(fallback) == "" {

@@ -34,7 +34,7 @@ func (s *Service) EnsureMainChannel(ctx context.Context, savedID, savedHash int6
 	dialogs, err := s.ListDialogs(ctx, 500)
 	if err == nil {
 		for _, d := range dialogs {
-			if d.Creator && d.Title == MainChannelTitle {
+			if d.Creator && (d.Title == MainChannelTitle || strings.Contains(strings.ToLower(d.Title), "teledisco")) {
 				full, ferr := api.ChannelsGetFullChannel(ctx, &tg.InputChannel{
 					ChannelID:  d.ID,
 					AccessHash: d.AccessHash,
@@ -53,7 +53,7 @@ func (s *Service) EnsureMainChannel(ctx context.Context, savedID, savedHash int6
 	upd, err := api.ChannelsCreateChannel(ctx, &tg.ChannelsCreateChannelRequest{
 		Broadcast: true,
 		Title:     MainChannelTitle,
-		About:     "Armazenamento da unidade Xerife TeleDisco. Não apague as mensagens daqui. " + MainChannelMark,
+		About:     "Armazenamento da unidade MauMauGram TeleDisco. Não apague as mensagens daqui. " + MainChannelMark,
 	})
 	if err != nil {
 		return ChannelInfo{}, err
@@ -78,7 +78,7 @@ func (s *Service) CreateFolderChannel(ctx context.Context, title string) (Channe
 	upd, err := s.API().ChannelsCreateChannel(ctx, &tg.ChannelsCreateChannelRequest{
 		Broadcast: true,
 		Title:     title,
-		About:     "Pasta da unidade Xerife TeleDisco. O que você enviar aqui aparece na pasta do computador. " + FolderChanMark,
+		About:     "Pasta da unidade MauMauGram TeleDisco. O que você enviar aqui aparece na pasta do computador. " + FolderChanMark,
 	})
 	if err != nil {
 		return ChannelInfo{}, err

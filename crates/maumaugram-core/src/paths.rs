@@ -52,7 +52,7 @@ impl AppPaths {
                 .into_owned()
         };
 
-        let daemon_bin = Self::locate_binary(&exe_dir, "teledisco-mtproto", "/usr/libexec/xerife-teledisco/teledisco-mtproto");
+        let daemon_bin = Self::locate_binary(&exe_dir, "teledisco-mtproto", "/usr/libexec/maumaugram/teledisco-mtproto");
         let rclone_bin = Self::locate_vendor_rclone(&exe_dir);
         let winfsp_msi = if cfg!(windows) {
             Some(exe_dir.join("vendor").join("winfsp.msi"))
@@ -97,24 +97,24 @@ impl AppPaths {
         let config = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".config"))
-            .join("xerife-teledisco");
+            .join("maumaugram");
         let data = std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".local").join("share"))
-            .join("xerife-teledisco");
+            .join("maumaugram");
         let cache = std::env::var_os("XDG_CACHE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".cache"))
-            .join("xerife-teledisco");
+            .join("maumaugram");
         let logs = std::env::var_os("XDG_STATE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".local").join("state"))
-            .join("xerife-teledisco")
+            .join("maumaugram")
             .join("logs");
         let runtime = std::env::var_os("XDG_RUNTIME_DIR")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
-            .join("xerife-teledisco");
+            .join("maumaugram");
         let mount_root = home.join("TeleDisco");
         (config, data, cache, logs, runtime, mount_root)
     }
@@ -149,7 +149,7 @@ impl AppPaths {
             return v1;
         }
         if cfg!(target_os = "linux") {
-            let sys = PathBuf::from("/usr/libexec/xerife-teledisco/rclone");
+            let sys = PathBuf::from("/usr/libexec/maumaugram/rclone");
             if sys.exists() {
                 return sys;
             }

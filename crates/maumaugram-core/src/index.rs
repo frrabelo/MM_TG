@@ -183,7 +183,7 @@ impl IndexStore {
         let mut nodes: Vec<_> = self.nodes.values().cloned().collect();
         nodes.sort_by(|a, b| a.path.cmp(&b.path));
         IndexSnapshot {
-            app: "xerife-teledisco".to_string(),
+            app: "maumaugram".to_string(),
             version: 1,
             rev: self.rev,
             saved_at: chrono::Utc::now().timestamp_millis(),
@@ -474,7 +474,7 @@ pub fn three_way_merge(base: &IndexSnapshot, local: &IndexSnapshot, remote: &Ind
     }
 
     IndexSnapshot {
-        app: "xerife-teledisco".to_string(),
+        app: "maumaugram".to_string(),
         version: 1,
         rev: local.rev.max(remote.rev) + 1,
         saved_at: chrono::Utc::now().timestamp_millis(),
@@ -507,7 +507,7 @@ mod tests {
         };
 
         let base = IndexSnapshot {
-            app: "xerife-teledisco".into(),
+            app: "maumaugram".into(),
             version: 1,
             rev: 1,
             saved_at: 1,
@@ -515,7 +515,7 @@ mod tests {
             meta: IndexMeta::default(),
         };
         let local = IndexSnapshot {
-            app: "xerife-teledisco".into(),
+            app: "maumaugram".into(),
             version: 1,
             rev: 2,
             saved_at: 2,
@@ -523,7 +523,7 @@ mod tests {
             meta: IndexMeta::default(),
         };
         let remote = IndexSnapshot {
-            app: "xerife-teledisco".into(),
+            app: "maumaugram".into(),
             version: 1,
             rev: 2,
             saved_at: 2,

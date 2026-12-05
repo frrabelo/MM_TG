@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=MauMauGram (Xerife TeleDisco)
-Comment=Inicia o Xerife TeleDisco minimizado na bandeja do sistema
-Exec=/usr/bin/xerife-desktop --hidden
-Icon=xerife-teledisco
-Terminal=false
-X-GNOME-Autostart-enabled=true
-OnlyShowIn=GNOME;XFCE;KDE;X-Cinnamon;LXQt;MATE;

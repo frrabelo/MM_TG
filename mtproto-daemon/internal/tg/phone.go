@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// NormalizePhone enforces the phone formatting contract preserved from Xerife TeleDisco:
+// NormalizePhone enforces the phone formatting contract preserved for MauMauGram TeleDisco:
 // automatic +55 Brazil handling for 10/11 digits, removal of trunk '0' after +55, and >= 8 total digits.
 func NormalizePhone(raw string) (string, error) {
 	trimmed := strings.TrimSpace(raw)

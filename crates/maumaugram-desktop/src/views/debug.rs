@@ -2,7 +2,7 @@ use crate::state::{DesktopModel, Message};
 use crate::theme::{dark_input, nav_button, panel_box, ACCENT_CYAN, ACCENT_GREEN, ACCENT_PINK, ACCENT_YELLOW, TEXT_MAIN, TEXT_MUTED};
 use iced::widget::{button, checkbox, column, container, pick_list, row, scrollable, text, text_input};
 use iced::{Alignment, Element, Length};
-use xerife_debug::DebugLevel;
+use maumaugram_debug::DebugLevel;
 
 pub fn view(model: &DesktopModel) -> Element<'_, Message> {
     let m = &model.snapshot.metrics;

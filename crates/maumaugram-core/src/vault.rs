@@ -7,7 +7,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Stores ALL sensitive secrets encrypted (including api_id, api_hash, session strings, bot tokens).
-/// Fixes Xerife TeleDisco v0.9.2 bug where apiId stayed plaintext and safeStorage fell back silently.
+/// Fixes MauMauGram legado v0.9.2 bug where apiId stayed plaintext and safeStorage fell back silently.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct VaultSecrets {
     pub api_id: i32,
@@ -214,7 +214,7 @@ async fn linux_secret_store(payload: &[u8]) -> anyhow::Result<()> {
     keyring
         .create_item(
             "MauMauGram Telegram Vault",
-            &[("app", "xerife-teledisco"), ("schema", "v1")],
+            &[("app", "maumaugram"), ("schema", "v1")],
             encoded.as_bytes(),
             true,
         )
@@ -226,7 +226,7 @@ async fn linux_secret_store(payload: &[u8]) -> anyhow::Result<()> {
 async fn linux_secret_load() -> anyhow::Result<Option<Vec<u8>>> {
     let keyring = oo7::Keyring::new().await?;
     let items = keyring
-        .search_items(&[("app", "xerife-teledisco"), ("schema", "v1")])
+        .search_items(&[("app", "maumaugram"), ("schema", "v1")])
         .await?;
     if let Some(item) = items.first() {
         let secret = item.secret().await?;

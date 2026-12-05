@@ -7,7 +7,7 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::Arc;
-use xerife_debug::{DebugLevel, TelemetryHub};
+use maumaugram_debug::{DebugLevel, TelemetryHub};
 
 pub struct ActiveMount {
     pub profile: MountProfile,

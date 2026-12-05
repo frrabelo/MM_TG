@@ -1,7 +1,7 @@
 use iced::widget::qr_code;
 use serde::{Deserialize, Serialize};
-use xerife_core::{AppOptions, DialogItem, ForumTopicItem, UiSnapshot};
-use xerife_debug::{DebugEvent, DebugLevel};
+use maumaugram_core::{AppOptions, DialogItem, ForumTopicItem, UiSnapshot};
+use maumaugram_debug::{DebugEvent, DebugLevel};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MainTab {

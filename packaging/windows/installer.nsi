@@ -1,7 +1,7 @@
-; NSIS Installer Script — MauMauGram (Xerife TeleDisco + CloneChat)
+; NSIS Installer Script — MauMauGram (TeleDisco + CloneChat)
 !include "MUI2.nsh"
 
-Name "MauMauGram (Xerife TeleDisco)"
+Name "MauMauGram (TeleDisco)"
 OutFile "..\..\dist\MauMauGram-Setup-x64.exe"
 InstallDir "$PROGRAMFILES64\MauMauGram"
 RequestExecutionLevel admin
@@ -15,7 +15,7 @@ RequestExecutionLevel admin
 
 Section "MainSection" SEC01
   SetOutPath "$INSTDIR"
-  File "..\..\target\release\xerife-desktop.exe"
+  File "..\..\target\x86_64-pc-windows-msvc\release\MauMauGram.exe"
   File "..\..\mtproto-daemon\bin\teledisco-mtproto.exe"
   File "..\..\mtproto-daemon\bin\teledisco-cli.exe"
   File "..\..\LICENSES\LICENSE"
@@ -28,9 +28,9 @@ Section "MainSection" SEC01
   File /nonfatal "..\..\vendor\windows\ffmpeg.exe"
   File /nonfatal "..\..\vendor\windows\ffprobe.exe"
 
-  CreateShortCut "$DESKTOP\MauMauGram.lnk" "$INSTDIR\xerife-desktop.exe"
+  CreateShortCut "$DESKTOP\MauMauGram.lnk" "$INSTDIR\MauMauGram.exe"
   CreateDirectory "$SMPROGRAMS\MauMauGram"
-  CreateShortCut "$SMPROGRAMS\MauMauGram\MauMauGram.lnk" "$INSTDIR\xerife-desktop.exe"
+  CreateShortCut "$SMPROGRAMS\MauMauGram\MauMauGram.lnk" "$INSTDIR\MauMauGram.exe"
   CreateShortCut "$SMPROGRAMS\MauMauGram\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 SectionEnd

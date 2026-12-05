@@ -1,8 +1,8 @@
 [project]
 name = "maumaugram"
-package_name = "xerife-teledisco"
-display_name = "MauMauGram (Xerife TeleDisco + CloneChat)"
-app_user_model_id = "tech.xerife.teledisco"
+package_name = "maumaugram"
+display_name = "MauMauGram (TeleDisco + CloneChat)"
+app_user_model_id = "tech.maumaugram.teledisco"
 version = "1.0.0"
 license = "MIT"
 zero_javascript_policy = true

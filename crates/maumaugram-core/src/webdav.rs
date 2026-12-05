@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use tokio::net::TcpListener;
-use xerife_debug::{DebugLevel, TelemetryHub};
+use maumaugram_debug::{DebugLevel, TelemetryHub};
 
 #[derive(Clone)]
 pub struct WebDavMountState {

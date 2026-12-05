@@ -7,7 +7,7 @@ type PEIconRegion struct {
 	Size   int64
 }
 
-// ParsePEResourceRegion preserves the Xerife TeleDisco PE .rsrc detector:
+// ParsePEResourceRegion preserves the MauMauGram TeleDisco PE .rsrc detector:
 // parses DOS MZ + PE32/PE32+ section table and maps Resource Directory RVA to file offsets.
 func ParsePEResourceRegion(buf []byte) *PEIconRegion {
 	if len(buf) < 64 {

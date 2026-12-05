@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	MainChannelTitle = "Xerife TeleDisco"
+	MainChannelTitle = "MauMauGram TeleDisco"
 	MainChannelMark  = "#teledisco-v1"
 	FolderChanMark   = "#teledisco-pasta"
 )

@@ -2,11 +2,11 @@ use crate::state::{AuthSubTab, DesktopModel, Message};
 use crate::theme::{dark_input, nav_button, panel_box, ACCENT_CYAN, ACCENT_GREEN, ACCENT_YELLOW, TEXT_MUTED};
 use iced::widget::{button, column, container, qr_code, row, text, text_input};
 use iced::{Alignment, Element, Length};
-use xerife_core::SessionStatus;
+use maumaugram_core::SessionStatus;
 
 pub fn view(model: &DesktopModel) -> Element<'_, Message> {
     let header = column![
-        text("MauMauGram — Xerife TeleDisco + CloneChat").size(24).color(ACCENT_CYAN),
+        text("MauMauGram — TeleDisco + CloneChat").size(24).color(ACCENT_CYAN),
         text("Motor Nativo Rust + Go · Zero JavaScript / Electron").size(13).color(TEXT_MUTED),
     ]
     .spacing(4);

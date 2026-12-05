@@ -1,5 +1,5 @@
 [package]
-name = "xerife-debug"
+name = "maumaugram-debug"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

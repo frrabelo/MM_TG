@@ -1,3 +1,4 @@
+#![allow(non_snake_case)]
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod state;
@@ -10,10 +11,10 @@ use state::{AuthSubTab, CloneSubTab, DesktopModel, MainTab, Message, UiToast};
 use std::sync::Arc;
 use std::time::Duration;
 use theme::{neon_theme, panel_box, sidebar_box, ACCENT_CYAN, ACCENT_GREEN, ACCENT_PINK, TEXT_MUTED};
-use xerife_core::db::{CloneJobRecord, MountProfile};
-use xerife_core::thumbs::open_in_file_manager;
-use xerife_core::{Engine, SessionStatus, VaultSecrets};
-use xerife_debug::DebugLevel;
+use maumaugram_core::db::{CloneJobRecord, MountProfile};
+use maumaugram_core::thumbs::open_in_file_manager;
+use maumaugram_core::{Engine, SessionStatus, VaultSecrets};
+use maumaugram_debug::DebugLevel;
 
 pub fn main() -> iced::Result {
     let args: Vec<String> = std::env::args().collect();
@@ -48,7 +49,7 @@ pub fn main() -> iced::Result {
     let eng_for_app = Arc::clone(&engine);
     let init_snap_opt = std::sync::Mutex::new(Some(init_snapshot));
     let res = iced::application(
-        "MauMauGram — Xerife TeleDisco + CloneChat",
+        "MauMauGram — TeleDisco + CloneChat",
         DesktopApp::update,
         DesktopApp::view,
     )
@@ -75,7 +76,7 @@ struct DesktopApp {
 }
 
 impl DesktopApp {
-    fn boot(engine: Arc<Engine>, snapshot: xerife_core::UiSnapshot) -> (Self, Task<Message>) {
+    fn boot(engine: Arc<Engine>, snapshot: maumaugram_core::UiSnapshot) -> (Self, Task<Message>) {
         let init_opts = engine.options.read().clone();
         let model = DesktopModel {
             cache_gb_input: init_opts.cache_size_gb.to_string(),
@@ -629,7 +630,7 @@ impl DesktopApp {
                     .set_file_name("maumaugram-diagnostico.zip")
                     .save_file()
                 {
-                    match xerife_debug::export_sanitized_zip(&self.engine.hub, &self.engine.paths.logs_dir, &save_path) {
+                    match maumaugram_debug::export_sanitized_zip(&self.engine.hub, &self.engine.paths.logs_dir, &save_path) {
                         Ok(()) => {
                             self.model.toast = Some(UiToast {
                                 text: format!("Diagnostico sanitizado salvo em {}", save_path.display()),

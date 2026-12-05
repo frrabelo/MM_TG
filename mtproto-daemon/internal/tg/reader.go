@@ -195,7 +195,7 @@ func (s *Service) getChunkResilient(ctx context.Context, ref PeerRef, msgID int,
 	return nil, fmt.Errorf("falha apos 5 tentativas ao ler chunk msg=%d off=%d", msgID, offset)
 }
 
-// ReadRange streams exact byte range [start, end] using Xerife adaptive concurrency:
+// ReadRange streams exact byte range [start, end] using MauMauGram adaptive concurrency:
 // 1 chunk for initial header probe, expanding to 4 parallel 1 MiB requests on sequential reads.
 func (s *Service) ReadRange(ctx context.Context, ref PeerRef, msgID int, start, end int64, writeChunk func([]byte) error) error {
 	if end < start {
