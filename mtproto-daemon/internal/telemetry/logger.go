@@ -32,7 +32,7 @@ var (
 	rxHash    = regexp.MustCompile(`(?i)((?:api_?hash|client_?secret)["'\s:=]+)([a-f0-9]{16,64})`)
 	rxSession = regexp.MustCompile(`(?i)((?:session(?:_?(?:user|uploader|string|str))?|StringSession)["'\s:=]+)([A-Za-z0-9+/=_\-]{20,})`)
 	rxBot     = regexp.MustCompile(`\b\d{7,12}:[A-Za-z0-9_-]{25,}\b`)
-	rxPhone   = regexp.MustCompile(`\+(\d{2,3})(\d{4,9})(\d{2})\b`)
+	rxPhone   = regexp.MustCompile(`\+(\d{2})(\d{4,11})(\d{2})\b`)
 )
 
 func RedactString(s string) string {

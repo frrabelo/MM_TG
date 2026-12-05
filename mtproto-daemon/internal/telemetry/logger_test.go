@@ -17,4 +17,7 @@ func TestRedactString(t *testing.T) {
 	if strings.Contains(clean, "998877") {
 		t.Fatalf("phone middle digits leaked: %s", clean)
 	}
+	if !strings.Contains(clean, "+55******65") {
+		t.Fatalf("expected +55******65 mask format, got: %s", clean)
+	}
 }

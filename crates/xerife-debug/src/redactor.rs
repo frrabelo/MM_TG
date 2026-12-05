@@ -22,7 +22,7 @@ impl LogRedactor {
             session_rx: Regex::new(r#"(?i)((?:session(?:_?(?:user|uploader|string|str))?|StringSession)["'\s:=]+)([A-Za-z0-9+/=_\-]{20,})"#)
                 .expect("valid session regex"),
             bot_token_rx: Regex::new(r"\b\d{7,12}:[A-Za-z0-9_-]{25,}\b").expect("valid bot token regex"),
-            phone_rx: Regex::new(r"\+(\d{2,3})(\d{4,9})(\d{2})\b").expect("valid phone regex"),
+            phone_rx: Regex::new(r"\+(\d{2})(\d{4,11})(\d{2})\b").expect("valid phone regex"),
         })
     }
 
