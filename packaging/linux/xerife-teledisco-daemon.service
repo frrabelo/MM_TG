@@ -1,0 +1,15 @@
+[Unit]
+Description=MauMauGram Headless Daemon (Xerife TeleDisco + CloneChat)
+After=network-online.target dbus.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/xerife-desktop --headless
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

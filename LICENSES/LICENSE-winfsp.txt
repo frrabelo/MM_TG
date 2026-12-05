@@ -1,0 +1,10 @@
+WinFsp - Windows File System Proxy
+
+Copyright (C) Bill Zissimopoulos
+Official website: https://winfsp.dev
+Source repository: https://github.com/winfsp/winfsp
+
+WinFsp is licensed under the GNU General Public License v3 (GPLv3) with the
+FLOSS Special Exception allowing combined distribution with FSD/OSD-compatible
+open source software (including MIT), provided this copyright attribution and
+project repository notice are included.

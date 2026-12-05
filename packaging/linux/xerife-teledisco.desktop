@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MauMauGram (Xerife TeleDisco)
+GenericName=Telegram Cloud Drive & Chat Cloner
+Comment=Use o Telegram como unidade de disco e espelhe/clone canais, grupos e fóruns
+Exec=/usr/bin/xerife-desktop
+Icon=xerife-teledisco
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+Keywords=telegram;drive;fuse;webdav;clone;mirror;backup;
+StartupNotify=true
+StartupWMClass=xerife-desktop

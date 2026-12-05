@@ -1,0 +1,150 @@
+name: MauMauGram Build & Release (Windows + Debian/ZorinOS)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify-go:
+    name: Go Tests & Vet (mtproto-daemon)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mtproto-daemon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+      - name: Vet & Unit Tests
+        run: |
+          go vet ./...
+          go test -v ./...
+
+  build-windows:
+    name: Build Windows x64 (Rust + Go + Vendor)
+    needs: verify-go
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build Go Binaries (Windows amd64)
+        working-directory: mtproto-daemon
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = "0"
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          go build -trimpath -ldflags="-H=windowsgui -s -w -X maumaugram/mtproto/internal/buildinfo.Version=1.0.0" -o bin\teledisco-mtproto.exe ./cmd/teledisco-mtproto
+          go build -trimpath -ldflags="-s -w -X maumaugram/mtproto/internal/buildinfo.Version=1.0.0" -o bin\teledisco-cli.exe ./cmd/teledisco-cli
+
+      - name: Run Rust Unit Tests
+        run: cargo test --workspace --locked || cargo test --workspace
+
+      - name: Build Rust Release (xerife-desktop.exe)
+        run: cargo build --release --workspace --target x86_64-pc-windows-msvc
+
+      - name: Fetch Official Rclone Vendor Binary
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path vendor\windows | Out-Null
+          $rcloneVer = "v1.69.1"
+          Invoke-WebRequest -Uri "https://downloads.rclone.org/$rcloneVer/rclone-$rcloneVer-windows-amd64.zip" -OutFile rclone.zip
+          Expand-Archive rclone.zip -DestinationPath rclone_tmp -Force
+          Copy-Item "rclone_tmp\rclone-$rcloneVer-windows-amd64\rclone.exe" "vendor\windows\rclone.exe"
+          Remove-Item rclone.zip, rclone_tmp -Recurse -Force
+
+      - name: Package Portable ZIP
+        shell: pwsh
+        run: |
+          $dist = "dist\MauMauGram-Windows-x64-Portable"
+          New-Item -ItemType Directory -Force -Path "$dist\vendor" | Out-Null
+          Copy-Item "target\x86_64-pc-windows-msvc\release\xerife-desktop.exe" "$dist\"
+          Copy-Item "mtproto-daemon\bin\teledisco-mtproto.exe" "$dist\"
+          Copy-Item "mtproto-daemon\bin\teledisco-cli.exe" "$dist\"
+          Copy-Item "vendor\windows\rclone.exe" "$dist\vendor\"
+          Copy-Item "LICENSES\*" "$dist\"
+          New-Item -ItemType File -Force -Path "$dist\.portable" | Out-Null
+          Compress-Archive -Path "$dist\*" -DestinationPath "dist\MauMauGram-Windows-x64-Portable.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MauMauGram-Windows-x64
+          path: dist/MauMauGram-Windows-x64-Portable.zip
+
+  build-linux-debian:
+    name: Build Linux Debian / ZorinOS (.deb + tar.gz)
+    needs: verify-go
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Debian/Ubuntu System Build Dependencies (Zero WebKit/Node)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config build-essential libgtk-3-dev libxkbcommon-dev \
+            libx11-dev libxcursor-dev libxi-dev libxrandr-dev libfontconfig1-dev \
+            libwayland-dev libdbus-1-dev libvulkan1 mesa-vulkan-drivers \
+            fuse3 ffmpeg dpkg-dev curl unzip
+
+      - name: Build Go Binaries (Linux amd64)
+        working-directory: mtproto-daemon
+        run: |
+          mkdir -p bin
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -X maumaugram/mtproto/internal/buildinfo.Version=1.0.0" -o bin/teledisco-mtproto ./cmd/teledisco-mtproto
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -X maumaugram/mtproto/internal/buildinfo.Version=1.0.0" -o bin/teledisco-cli ./cmd/teledisco-cli
+
+      - name: Run Rust Unit Tests
+        run: cargo test --workspace
+
+      - name: Build Rust Release (Linux ELF)
+        run: cargo build --release --workspace
+
+      - name: Fetch Official Linux Rclone Binary
+        run: |
+          mkdir -p vendor/linux
+          RCLONE_VER="v1.69.1"
+          curl -fsSL -o rclone.zip "https://downloads.rclone.org/${RCLONE_VER}/rclone-${RCLONE_VER}-linux-amd64.zip"
+          unzip -q rclone.zip -d rclone_tmp
+          install -m 0755 "rclone_tmp/rclone-${RCLONE_VER}-linux-amd64/rclone" vendor/linux/rclone
+          rm -rf rclone.zip rclone_tmp
+
+      - name: Build Debian / ZorinOS .deb Package
+        run: |
+          chmod +x packaging/linux/package-deb.sh
+          ./packaging/linux/package-deb.sh 1.0.0 amd64
+          dpkg -I dist/deb/xerife-teledisco_1.0.0_amd64.deb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MauMauGram-Debian-ZorinOS-amd64
+          path: dist/deb/*.deb

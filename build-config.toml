@@ -1,0 +1,30 @@
+[project]
+name = "maumaugram"
+package_name = "xerife-teledisco"
+display_name = "MauMauGram (Xerife TeleDisco + CloneChat)"
+app_user_model_id = "tech.xerife.teledisco"
+version = "1.0.0"
+license = "MIT"
+zero_javascript_policy = true
+
+[toolchains.rust]
+min_version = "1.82.0"
+workspace = "."
+
+[toolchains.go]
+min_version = "1.23.0"
+module_dir = "mtproto-daemon"
+cgo_enabled = "0"
+
+[targets.windows_x64]
+rust_target = "x86_64-pc-windows-msvc"
+go_os = "windows"
+go_arch = "amd64"
+driver_vfs = "winfsp"
+
+[targets.linux_debian_x64]
+rust_target = "x86_64-unknown-linux-gnu"
+go_os = "linux"
+go_arch = "amd64"
+driver_vfs = "fuse3"
+deb_depends = ["fuse3", "libfuse3-3", "ffmpeg", "libsqlite3-0", "libsecret-1-0", "libayatana-appindicator3-1", "xdg-utils"]

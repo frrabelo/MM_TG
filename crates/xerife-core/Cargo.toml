@@ -1,0 +1,42 @@
+[package]
+name = "xerife-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+xerife-debug = { path = "../xerife-debug" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+bytes.workspace = true
+sha1.workspace = true
+hex.workspace = true
+regex.workspace = true
+rand.workspace = true
+rusqlite.workspace = true
+parking_lot = "0.12"
+axum = "0.8"
+http = "1.0"
+base64 = "0.22"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+md-5 = "0.10"
+urlencoding = "2.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+libc = "0.2"
